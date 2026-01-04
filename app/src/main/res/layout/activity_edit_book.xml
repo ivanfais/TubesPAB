@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#000000">
+
+    <!-- Header Image -->
+    <ImageView
+        android:id="@+id/ivHeader"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="0.2"
+        android:scaleType="centerCrop"
+        android:src="@drawable/header_bookshelf"
+        android:contentDescription="Books illustration" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="120dp"
+            android:background="#000000"
+            android:gravity="center_horizontal">
+
+            <!-- Book Icon -->
+            <LinearLayout
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:gravity="center"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="6dp"
+                android:background="@drawable/circle_background">
+
+                <ImageView
+                    android:id="@+id/ivBookIcon"
+                    android:layout_width="70dp"
+                    android:layout_height="70dp"
+                    android:src="@drawable/books"
+                    android:scaleType="fitCenter"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="Book icon" />
+            </LinearLayout>
+
+            <!-- Page Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Edit Buku"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:gravity="center"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Form Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginBottom="12dp">
+
+                <EditText
+                    android:id="@+id/etNoBuku"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Masukkan No. Buku"
+                    android:textColor="#000000"
+                    android:textColorHint="#757575"
+                    android:inputType="text"
+                    android:padding="16dp"
+                    android:background="@drawable/input_field_background"
+                    android:layout_marginBottom="12dp"
+                    android:minHeight="56dp"
+                    android:gravity="center_vertical" />
+
+                <TextView
+                    android:id="@+id/btnLoad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Load Data"
+                    android:background="@drawable/button_white_background"
+                    android:textColor="#000000"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:padding="12dp"
+                    android:minHeight="48dp"
+                    android:layout_marginBottom="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:backgroundTint="@null" />
+
+                <EditText
+                    android:id="@+id/etJudul"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Masukkan Nama Buku"
+                    android:textColor="#000000"
+                    android:textColorHint="#757575"
+                    android:inputType="text"
+                    android:padding="16dp"
+                    android:background="@drawable/input_field_background"
+                    android:layout_marginBottom="12dp"
+                    android:minHeight="56dp"
+                    android:gravity="center_vertical" />
+
+                <EditText
+                    android:id="@+id/etPengarang"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Masukkan Nama Pengarang"
+                    android:textColor="#000000"
+                    android:textColorHint="#757575"
+                    android:inputType="text"
+                    android:padding="16dp"
+                    android:background="@drawable/input_field_background"
+                    android:layout_marginBottom="12dp"
+                    android:minHeight="56dp"
+                    android:gravity="center_vertical" />
+
+                <EditText
+                    android:id="@+id/etTahun"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Masukkan Tahun Terbit"
+                    android:textColor="#000000"
+                    android:textColorHint="#757575"
+                    android:inputType="number"
+                    android:padding="16dp"
+                    android:background="@drawable/input_field_background"
+                    android:layout_marginBottom="12dp"
+                    android:minHeight="56dp"
+                    android:gravity="center_vertical" />
+
+                <EditText
+                    android:id="@+id/etPenerbit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Masukkan Nama Penerbit"
+                    android:textColor="#000000"
+                    android:textColorHint="#757575"
+                    android:inputType="text"
+                    android:padding="16dp"
+                    android:background="@drawable/input_field_background"
+                    android:layout_marginBottom="12dp"
+                    android:minHeight="56dp"
+                    android:gravity="center_vertical" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnSimpan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Simpan"
+                android:background="@drawable/button_white_background"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:padding="16dp"
+                android:minHeight="56dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:backgroundTint="@null"
+                android:visibility="visible" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <include layout="@layout/bottom_navigation" />
+
+</LinearLayout>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 
+    Placeholder for open books header image.
+    Replace this with your actual open books image (PNG/JPG) in the drawable folder.
+    Name the file: header_books.png or header_books.jpg
+    Then update the ImageView src in layout files to use @drawable/header_books
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#9C27B0" />
+</shape>
+

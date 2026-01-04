@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perpustakaan Frontend</title>
+    <style>
+      body { font-family: system-ui, Arial, sans-serif; margin: 0; padding: 24px; background: #fafafa; }
+      .container { max-width: 920px; margin: 0 auto; }
+      .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.08); margin: 16px 0; }
+      h1 { margin: 8px 0 16px; font-size: 22px; }
+      h2 { margin: 0 0 12px; font-size: 18px; }
+      button { background: #673ab7; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+      button:hover { background: #5a2ea4; }
+      pre { background: #f3f3f3; padding: 12px; border-radius: 8px; overflow-x: auto; }
+      .muted { color: #666; font-size: 12px; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      input { padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #eee; }
+      .actions { margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Perpustakaan Web Frontend</h1>
+        <p class="muted">Cek koneksi cepat ke <code>/api/hello</code>.</p>
+        <button id="btnHello">Fetch from API</button>
+        <h3>Result</h3>
+        <pre id="outHello">(belum ada data)</pre>
+      </div>
+
+      <div class="card">
+        <h2>Pendataan Perpustakaan</h2>
+        <div class="row">
+          <div class="field">
+            <label for="bookId">ID Buku</label>
+            <input id="bookId" placeholder="mis. BK-001" />
+          </div>
+          <div class="field">
+            <label for="bookTitle">Nama Buku</label>
+            <input id="bookTitle" placeholder="mis. Algoritma" />
+          </div>
+          <div class="field">
+            <label for="bookAuthor">Nama Penulis</label>
+            <input id="bookAuthor" placeholder="mis. D. Knuth" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btnAdd">Tambah Buku</button>
+        </div>
+        <h3 style="margin-top:16px">Daftar Buku</h3>
+        <div id="listWrap">
+          <table id="tblBooks" aria-label="Daftar Buku">
+            <thead>
+              <tr><th>ID</th><th>Judul</th><th>Penulis</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div id="empty" class="muted">(belum ada data)</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const btnHello = document.getElementById('btnHello');
+      const outHello = document.getElementById('outHello');
+      btnHello.addEventListener('click', async () => {
+        outHello.textContent = 'Loading...';
+        try {
+          const res = await fetch('/api/hello');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          outHello.textContent = JSON.stringify(data, null, 2);
+        } catch (e) {
+          outHello.textContent = 'Error: ' + (e?.message || e);
+        }
+      });
+
+      async function loadBooks() {
+        const tbody = document.querySelector('#tblBooks tbody');
+        const empty = document.getElementById('empty');
+        tbody.innerHTML = '';
+        empty.style.display = 'none';
+        try {
+          const res = await fetch('/api/books');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const { data } = await res.json();
+          if (!data || data.length === 0) {
+            empty.style.display = 'block';
+            return;
+          }
+          for (const b of data) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${b.id}</td><td>${b.title}</td><td>${b.author}</td>`;
+            tbody.appendChild(tr);
+          }
+        } catch (e) {
+          empty.style.display = 'block';
+          empty.textContent = 'Error: ' + (e?.message || e);
+        }
+      }
+
+      async function addBook() {
+        const id = document.getElementById('bookId').value.trim();
+        const title = document.getElementById('bookTitle').value.trim();
+        const author = document.getElementById('bookAuthor').value.trim();
+        if (!id || !title || !author) {
+          alert('Semua field wajib diisi');
+          return;
+        }
+        try {
+          const res = await fetch('/api/books', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, title, author })
+          });
+          if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error || ('HTTP ' + res.status));
+          }
+          document.getElementById('bookId').value = '';
+          document.getElementById('bookTitle').value = '';
+          document.getElementById('bookAuthor').value = '';
+          await loadBooks();
+        } catch (e) {
+          alert('Gagal menambah buku: ' + (e?.message || e));
+        }
+      }
+
+      document.getElementById('btnAdd').addEventListener('click', addBook);
+      loadBooks();
+    </script>
+  </body>
+  </html>
+
+
